@@ -1,0 +1,18 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/lib/twitter-bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    @RenderSection("scripts", false)
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="col-6 offset-3">
+            @RenderBody()
+        </div>
+    </div>
+</body>
+</html>
+```
