@@ -53,4 +53,11 @@ public ViewResult Cadastro(Pessoa pessoa)
 {
     return View("Index", pessoa);
 }
+
+public class EnderecoResumido
+{
+    public string Cidade { get; set; }
+
+    public string Pais { get; set; }
+}
 ```
