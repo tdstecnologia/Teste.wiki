@@ -39,7 +39,7 @@ public string Header2([FromHeader(Name = "Accept-Language")] string accept)
 
 public ViewResult Header3(HeaderModel model)
 {
-    return View(model);
+    return View("Header", model);
 }
 
 public class HeaderModel
