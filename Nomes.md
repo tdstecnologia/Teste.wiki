@@ -1,5 +1,5 @@
 ```html
-@model IList<string>
+@model string[]
 @{
     ViewBag.Title = "Nomes";
     Layout = "_Layout";
