@@ -17,4 +17,10 @@ public class EnderecoResumido
 
 [BindNever]
 public string Pais { get; set; }
+
+public ViewResult Nomes(string[] nomes)
+{
+   return View(nomes ?? new string[0]);
+}
+
 ```
