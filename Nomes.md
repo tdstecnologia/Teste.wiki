@@ -4,7 +4,7 @@
     ViewBag.Title = "Nomes";
     Layout = "_Layout";
 }
-@if (Model.Count == 0)
+@if (Model.Length == 0)
 {
     <form asp-action="Nomes" method="post">
         @for (int i = 0; i < 3; i++)
