@@ -1,4 +1,39 @@
 ```c#
+public class Startup
+{
+public IConfiguration Configuration { get; }
+
+public Startup(IConfiguration configuration)
+{
+    Configuration = configuration;
+}
+
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddMvc();
+    services.AddEntityFrameworkNpgsql()
+ .AddDbContext<AppContexto>(options => options.UseNpgsql(Configuration.GetConnectionString("AppConnection")));
+}
+
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+    app.UseDeveloperExceptionPage();
+    app.UseStaticFiles();
+    app.UseCookiePolicy();
+    app.UseMvcWithDefaultRoute();
+}
+}
+
+public class EnumDescricao : Attribute
+{
+    public string Value { get; private set; }
+
+    public EnumDescricao(string value)
+    {
+        Value = value;
+    }
+}
+
 [Table("tb01_curso")]
 public class Curso
 {
@@ -26,5 +61,17 @@ public class Curso
 
     [NotMapped]
     public string BannerBase64 { get; set; }
+}
+
+public enum DomTurno
+{
+    [EnumDescricao("Matutino")]
+    MATUTINO,
+    [EnumDescricao("Vespertino")]
+    VESPERTINO,
+    [EnumDescricao("Noturno")]
+    NOTURNO,
+    [EnumDescricao("Integral")]
+    INTEGRAL
 }
 ```
